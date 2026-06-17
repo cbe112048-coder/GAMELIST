@@ -1,0 +1,229 @@
+/* 1. 全域與色彩變數設定 */
+:root {
+  --primary-color: #4f46e5;      /* 主題色 (靛藍) */
+  --primary-hover: #4338ca;
+  --bg-color: #f8fafc;           /* 頁面背景色 */
+  --surface-color: #ffffff;      /* 卡片與表單背景色 */
+  --text-main: #1e293b;          /* 主要文字顏色 */
+  --text-muted: #64748b;         /* 次要文字顏色 */
+  --danger-color: #ef4444;       /* 警告/刪除色 */
+  --danger-hover: #dc2626;
+  --border-color: #e2e8f0;       /* 邊框顏色 */
+  --border-radius: 12px;         /* 圓角統一設定 */
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+/* 2. 佈局與排版 (響應式設計) */
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+h1 {
+  color: var(--primary-color);
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* 寬螢幕時改為左右並排：左側表單(佔1份)，右側列表(佔2份) */
+@media (min-width: 992px) {
+  .main-content {
+    grid-template-columns: 320px 1fr;
+    gap: 3rem;
+  }
+}
+
+/* 3. 表單元件 (AddGameForm) */
+.form-section {
+  background: var(--surface-color);
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  position: sticky;
+  top: 2rem; /* 讓表單在滾動時保持在視窗可見範圍內 */
+}
+
+.form-section h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+  border-bottom: 2px solid var(--bg-color);
+  padding-bottom: 0.75rem;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  background-color: #f9fafb;
+  transition: all 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background-color: var(--surface-color);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.submit-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+.submit-btn:active {
+  transform: scale(0.98);
+}
+
+/* 4. 列表元件 (GameList) */
+.list-section h2 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  color: var(--text-main);
+}
+
+.list-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* 單筆遊戲卡片設計 */
+.game-card {
+  background: var(--surface-color);
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.game-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.game-card h3 {
+  margin: 0 0 1rem 0;
+  color: var(--primary-color);
+  font-size: 1.25rem;
+}
+
+.game-card p {
+  margin: 0.4rem 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.game-card strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.delete-btn {
+  margin-top: auto; /* 將按鈕推至卡片最下方 */
+  padding: 0.5rem;
+  background-color: transparent;
+  color: var(--danger-color);
+  border: 1px solid var(--danger-color);
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.delete-btn:hover {
+  background-color: var(--danger-color);
+  color: white;
+}
+
+/* 5. 狀態提示 (Loading, Error, Empty State) */
+.error-message {
+  background-color: #fef2f2;
+  color: var(--danger-color);
+  padding: 0.75rem;
+  border-radius: 6px;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  border-left: 4px solid var(--danger-color);
+}
+
+.status-box {
+  padding: 3rem;
+  text-align: center;
+  background: var(--surface-color);
+  border-radius: var(--border-radius);
+  color: var(--text-muted);
+  border: 2px dashed var(--border-color);
+  font-size: 1.1rem;
+}
+
+.status-box.error {
+  color: var(--danger-color);
+  border-color: #fca5a5;
+  background-color: #fef2f2;
+}
+
+.status-box.empty {
+  color: var(--primary-color);
+  border-color: #a5b4fc;
+  background-color: #eef2ff;
+}
